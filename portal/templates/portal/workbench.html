@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+
+{% block title %}850 Workbench | EDI &amp; Development{% endblock %}
+
+{% block content %}
+<section class="workbench" aria-labelledby="workbench-title">
+    <a class="back-link" href="{% url 'home' %}">&larr; Home</a>
+    <p class="eyebrow">Trading partner onboarding</p>
+    <h1 id="workbench-title">850 Purchase Order Workbench</h1>
+    <p class="intro">
+        Paste a test order or load the sample from the homepage.
+        Run the checks to see what passed and what needs a correction.
+    </p>
+
+    <form method="post" class="order-form">
+        {% csrf_token %}
+        <label for="order-text">Purchase order input</label>
+        <textarea id="order-text" name="order_text" rows="9"
+                spellcheck="false" autocapitalize="off">{{ order_text }}</textarea>
+
+        <div class="form-actions">
+            <button class="button" type="submit" name="action" value="run_checks">
+                Run checks
+            </button>
+            <button class="button button-secondary" type="submit"
+                    name="action" value="load_sample">
+                Load sample
+            </button>
+        </div>
+    </form>
+
+    {% if findings %}
+        <section class="results" aria-labelledby="results-title">
+            <h2 id="results-title">Test results</h2>
+            <ul>
+                {% for finding in findings %}
+                    <li>{{ finding }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</section>
+{% endblock %}

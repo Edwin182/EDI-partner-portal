@@ -1,0 +1,23 @@
+{% extends "portal/base.html" %}
+
+{% block title %}{{ project.name }} | Code Interchange{% endblock %}
+
+{% block content %}
+<section class="wrap workbench">
+    <a class="back-link" href="{% url 'my_projects' %}">← My projects</a>
+
+    <p class="eyebrow">{{ project.partner.name }}</p>
+    <h1>{{ project.name }}</h1>
+
+    <section class="results">
+        <h2>Milestones</h2>
+        <ul>
+            {% for milestone in milestones %}
+                <a href="{% url 'milestone_workbench' project.pk milestone.pk %}">{{ milestone.name }}</a>
+            {% empty %}
+                <li>No milestones have been added yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</section>
+{% endblock %}

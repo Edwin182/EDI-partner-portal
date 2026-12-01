@@ -1,0 +1,21 @@
+{% extends "portal/base.html" %}
+
+{% block title %}My projects | Code Interchange{% endblock %}
+
+{% block content %}
+<section class="wrap workbench">
+    <h1>My projects</h1>
+
+    <ul>
+        {% for membership in memberships %}
+            <li>
+                <a href="{% url 'project_detail' membership.project_id %}">
+                    {{ membership.project }}
+                </a>
+            </li>
+        {% empty %}
+            <li>You don't have any assigned projects yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

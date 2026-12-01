@@ -1,0 +1,65 @@
+{% extends "portal/base.html" %}
+
+{% block title %}EDI Solutions | EDI &amp; Development{% endblock %}
+
+{% block content %}
+<section class="feature" aria-labelledby="feature-title">
+    <div class="feature-copy">
+        <p class="eyebrow">Trading partner onboarding</p>
+        <h1 id="feature-title">One order.<br>Two control numbers.</h1>
+
+        <p class="intro">
+            A supplier sends a test purchase order. It opens with
+            <strong>0001</strong> and closes with <strong>0002</strong>.
+            Before the first live order goes through, someone has to catch
+            that difference.
+        </p>
+
+        <a class="button" href="{% url 'workbench' %}">
+            Open the 850 workbench <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
+
+    <figure class="order-sheet">
+        <figcaption>
+            <span class="eyebrow">Sample purchase order</span>
+            <strong>PO-1001</strong>
+        </figcaption>
+
+        <div class="excerpt-row">
+            <span>Opening segment</span>
+            <code>ST*850*<mark>0001</mark>~</code>
+        </div>
+        <div class="excerpt-row">
+            <span>Closing segment</span>
+            <code>SE*5*<mark>0002</mark>~</code>
+        </div>
+
+        <p class="sheet-note">
+            These numbers should match. Try correcting the closing number
+            in the workbench, then run the checks again.
+        </p>
+    </figure>
+</section>
+
+<section id="development" class="development" aria-labelledby="development-title">
+    <div>
+        <p class="eyebrow">Development work</p>
+        <h2 id="development-title">Building the partner portal</h2>
+    </div>
+    <div class="development-copy">
+        <p>
+            I built the workbench around a question that comes up during
+            trading partner setup: when a test order fails, can the person
+            fixing it tell what to change?
+        </p>
+        <p>
+            A Python validator reads the order and explains each check in
+            plain English. Eight automated tests cover examples including
+            a missing PO number, a cut-off order line, and a corrected order.
+            In Django, a project can keep the failed attempt alongside its
+            passing retest so both results are available for review.
+        </p>
+    </div>
+</section>
+{% endblock %}

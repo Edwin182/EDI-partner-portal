@@ -1,0 +1,21 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Client sign in | Code Interchange{% endblock %}
+
+{% block content %}
+<section class="wrap workbench">
+    <h1>Client sign in</h1>
+
+    <form method="post" class="order-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit" class="button">Sign in</button>
+    </form>
+
+    <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+
+</section>
+{% endblock %}

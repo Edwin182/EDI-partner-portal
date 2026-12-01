@@ -1,0 +1,50 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}EDI Solutions &amp; Development Work{% endblock %}
+
+{% block content %}
+<section class="feature gateway" aria-label="Explore the site">
+    <div>
+        <p class="eyebrow">EDI consulting</p>
+        <figure class="gateway-photo">
+            <img src="{% static 'portal/images/edi-warehouse.jpg' %}"
+                alt="A worker with a cart partway down a stocked warehouse aisle"
+                width="1200" height="640">
+            <figcaption>
+                Los Angeles, California &middot;
+                <a href="https://unsplash.com/photos/a-warehouse-is-filled-with-shelves-and-boxes-M7G_m5XJ-go">
+                    Photo by Russ Murray
+                </a>
+            </figcaption>
+        </figure>
+        <h1>Getting trading partners connected.</h1>
+        <p class="intro">
+            A purchase order can look right and still fail a partner's checks.
+            Explore the onboarding portal and try a real example with a sample order.
+        </p>
+        <a class="button" href="{% url 'edi' %}">Explore EDI solutions &rarr;</a>
+    </div>
+
+    <div>
+        <p class="eyebrow">Software development</p>
+        <figure class="gateway-photo">
+            <img src="{% static 'portal/images/development-laptop.jpg' %}"
+                alt="An open laptop displaying source code"
+                width="1200" height="640">
+            <figcaption>
+                Los Angeles, California &middot;
+                <a href="https://unsplash.com/photos/turned-on-gray-laptop-computer-XJXWbfSo2f0">
+                    Photo by Luca Bravo
+                </a>
+            </figcaption>
+        </figure>
+        <h2>Software I've built.</h2>
+        <p class="intro">
+            Explore the projects I've built, the problems that shaped them,
+            and the code that makes them work.
+        </p>
+        <a class="button" href="{% url 'development' %}">See my development work &rarr;</a>
+    </div>
+</section>
+{% endblock %}

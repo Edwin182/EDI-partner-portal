@@ -1,0 +1,33 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Development Work | EDI &amp; Development{% endblock %}
+
+{% block content %}
+<section class="workbench">
+    <p class="eyebrow">Software development</p>
+    <h1>Selected work</h1>
+    <p class="intro">
+        My background is in EDI. I started building web applications to give
+        people a clearer way to work through problems I see during partner setup.
+    </p>
+
+    <section class="results">
+        <h2>EDI Partner Onboarding Portal</h2>
+        <p>
+            I built a Django workbench that reads a sample purchase order and
+            explains which checks passed or failed. Try it with a mismatched
+            control number, correct the order, and compare the results.
+        </p>
+        <a href="{% url 'workbench' %}">Try the workbench &rarr;</a>
+    </section>
+
+    <section class="results">
+        <h2>Django portfolio</h2>
+        <p>
+            My portfolio from the full-stack development program brings together
+            my projects, experience, and contact pages.
+        </p>
+        <a href="https://github.com/Edwin182/Portfolio">View the portfolio source &nearr;</a>
+    </section>
+</section>
+{% endblock %}

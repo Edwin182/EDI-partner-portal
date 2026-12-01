@@ -1,0 +1,62 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ milestone.name }} | Code Interchange{% endblock %}
+
+{% block content %}
+<section class="wrap workbench">
+    <a class="back-link" href="{% url 'project_detail' project.pk %}">
+        ← Back to project
+    </a>
+
+    <p class="eyebrow">{{ project }}</p>
+    <h1>{{ milestone.name }}</h1>
+    <p class="intro">
+        Load the sample or paste an 850 purchase order.
+        Each time you run the checks, the result is saved to this milestone.
+    </p>
+
+    <form method="post" class="order-form">
+        {% csrf_token %}
+        <label for="order-text">850 purchase order</label>
+        <textarea id="order-text" name="order_text"
+                rows="10">{{ order_text }}</textarea>
+
+        <div class="form-actions">
+            <button class="button" type="submit" name="action" value="run_checks">
+                Run checks and save
+            </button>
+            <button class="button button-secondary" type="submit"
+                    name="action" value="load_sample">
+                Load sample
+            </button>
+        </div>
+    </form>
+
+    <section class="results">
+        <h2>Test history</h2>
+
+        {% for attempt in attempts %}
+            <article>
+                <h3>
+                    {% if attempt.passed %}Passed{% else %}Failed{% endif %}
+                    · Attempt {{ forloop.revcounter }}
+                </h3>
+                <p>{{ attempt.submitted_at|date:"M j, Y, g:i a" }}</p>
+
+                <ul>
+                    {% for finding in attempt.findings %}
+                        <li>{{ finding }}</li>
+                    {% endfor %}
+                </ul>
+
+                <details>
+                    <summary>View submitted order</summary>
+                    <textarea readonly rows="6"
+                            aria-label="Submitted order for attempt {{ forloop.revcounter }}">{{ attempt.order_text }}</textarea>
+                </details>
+            </article>
+        {% empty %}
+            <p>Your first saved result will appear here.</p>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}
