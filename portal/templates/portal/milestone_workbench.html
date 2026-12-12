@@ -31,27 +31,65 @@
         </div>
     </form>
 
-    <section class="results">
+    <section class="test-history">
         <h2>Test history</h2>
 
         {% for attempt in attempts %}
-            <article>
-                <h3>
-                    {% if attempt.passed %}Passed{% else %}Failed{% endif %}
-                    · Attempt {{ forloop.revcounter }}
-                </h3>
-                <p>{{ attempt.submitted_at|date:"M j, Y, g:i a" }}</p>
+            <article class="test-attempt">
+                <header class="attempt-header">
+                    <h3>
+                        {% if attempt.passed %}
+                            <span class="result-label result-pass">PASS</span>
+                        {% else %}
+                            <span class="result-label result-fail">FAIL</span>
+                        {% endif %}
+                        Attempt {{ forloop.revcounter }}
+                    </h3>
+                    <time datetime="{{ attempt.submitted_at|date:'c' }}">
+                        {{ attempt.submitted_at|date:"M j, Y · g:i a" }}
+                    </time>
+                </header>
 
-                <ul>
+                {% if not attempt.passed %}
                     {% for finding in attempt.findings %}
-                        <li>{{ finding }}</li>
+                        {% if finding|slice:":5" == "FAIL:" %}
+                            <p class="failure-reason">{{ finding|slice:"5:" }}</p>
+                        {% endif %}
                     {% endfor %}
-                </ul>
 
-                <details>
-                    <summary>View submitted order</summary>
-                    <textarea readonly rows="6"
-                            aria-label="Submitted order for attempt {{ forloop.revcounter }}">{{ attempt.order_text }}</textarea>
+                    {% if attempt.assigned_to %}
+                        <p class="attempt-owner">
+                            Assigned to <strong>{{ attempt.assigned_to.user.username }}</strong>
+                        </p>
+                        <p class="attempt-note">{{ attempt.correction_note }}</p>
+                    {% endif %}
+
+                    {% if membership.role == "consultant" %}
+                        <a class="assignment-link"
+                            href="{% url 'assign_correction' project.pk milestone.pk attempt.pk %}">
+                            {% if attempt.assigned_to %}Edit assignment{% else %}Assign correction{% endif %}
+                        </a>
+                    {% endif %}
+                {% endif %}
+
+                <details class="attempt-details">
+                    <summary>View details</summary>
+                    <ul>
+                        {% for finding in attempt.findings %}
+                            <li>
+                                {% if finding|slice:":5" == "FAIL:" %}
+                                    <strong class="finding-fail">FAIL:</strong>{{ finding|slice:"5:" }}
+                                {% elif finding|slice:":5" == "PASS:" %}
+                                    <strong class="finding-pass">PASS:</strong>{{ finding|slice:"5:" }}
+                                {% else %}
+                                    {{ finding }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <label for="submitted-order-{{ attempt.pk }}">Submitted order</label>
+                    <textarea id="submitted-order-{{ attempt.pk }}"
+                                readonly rows="6">{{ attempt.order_text }}</textarea>
                 </details>
             </article>
         {% empty %}

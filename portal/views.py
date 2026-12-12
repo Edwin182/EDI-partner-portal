@@ -2,6 +2,8 @@ from django.contrib.auth.decorators import login_required
 from .models import ProjectMembership, Milestone, TestAttempt
 from django.conf import settings
 from django.shortcuts import get_object_or_404, render, redirect
+from .forms import CorrectionAssignmentForm
+from projects.models import Project
 
 from read_850 import check_850
 
@@ -14,7 +16,8 @@ def edi(request):
 
 
 def development(request):
-    return render(request, "portal/development.html")
+    projects = Project.objects.order_by("pk")
+    return render(request, "portal/development.html", {"projects": projects})
 
 
 def workbench(request):
@@ -112,4 +115,46 @@ def milestone_workbench(request, project_id, milestone_id):
         "milestone": milestone,
         "order_text": order_text,
         "attempts": attempts,
+        "membership": membership,
+    })
+
+@login_required(login_url="login")
+def assign_correction(request, project_id, milestone_id, attempt_id):
+    membership = get_object_or_404(
+        ProjectMembership,
+        project_id=project_id,
+        user=request.user,
+        role="consultant",
+    )
+
+    attempt = get_object_or_404(
+        TestAttempt,
+        pk=attempt_id,
+        milestone_id=milestone_id,
+        milestone__project_id=membership.project_id,
+        passed=False,
+    )
+
+    if request.method == "POST":
+        form = CorrectionAssignmentForm(
+            request.POST,
+            project=membership.project,
+            instance=attempt,
+        )
+        if form.is_valid():
+            form.save()
+            return redirect(
+                "milestone_workbench",
+                project_id=project_id,
+                milestone_id=milestone_id,
+            )
+    else:
+        form = CorrectionAssignmentForm(
+            project=membership.project,
+            instance=attempt,
+        )
+
+    return render(request, "portal/assign_correction.html", {
+        "form": form,
+        "attempt": attempt,
     })

@@ -138,6 +138,13 @@ h2 {
     font-size: 0.94rem;
 }
 
+.site-header .account-status {
+    font-size: 0.94rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
 
 /* Shared buttons */
 
@@ -211,7 +218,6 @@ h2 {
     --section-ink: var(--green);
 }
 
-/* Draw the divider in the gap so both cards have equal usable width. */
 .gateway::before {
     content: "";
     position: absolute;
@@ -322,7 +328,7 @@ mark {
 }
 
 
-/* Workbench and test results */
+/* Workbench and forms */
 
 .workbench {
     max-width: 850px;
@@ -381,6 +387,115 @@ textarea {
 }
 
 
+/* Test history and correction assignments */
+
+.finding-fail {
+    color: var(--rust);
+}
+
+.finding-pass {
+    color: var(--green);
+}
+
+.test-history {
+    margin-top: 2.5rem;
+}
+
+.test-history h2 {
+    margin-bottom: 1rem;
+}
+
+.test-attempt {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.attempt-header,
+.attempt-header h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.attempt-header {
+    justify-content: space-between;
+}
+
+.attempt-header h3 {
+    margin: 0;
+    font: 700 1.1rem/1.4 var(--sans);
+}
+
+.attempt-header time,
+.attempt-owner,
+.attempt-details summary {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.result-label {
+    display: inline-block;
+    min-width: 4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    color: white;
+    text-align: center;
+    font: 700 0.85rem/1.4 var(--sans);
+    letter-spacing: 0.04em;
+}
+
+.result-pass {
+    background: #197044;
+}
+
+.result-fail {
+    background: #b33224;
+}
+
+.failure-reason {
+    margin: 0.7rem 0 0;
+    color: #99291d;
+    font-weight: 600;
+}
+
+.attempt-owner {
+    margin: 0.7rem 0 0;
+}
+
+.attempt-note {
+    margin: 0.15rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.assignment-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.attempt-details {
+    margin-top: 0.65rem;
+}
+
+.attempt-details summary {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.attempt-details ul {
+    padding-left: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.attempt-details label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+
 /* Shared footer */
 
 .site-footer {
@@ -393,6 +508,12 @@ textarea {
     grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
     gap: 2rem;
     padding-block: 2.5rem;
+}
+
+.site-footer .footer-layout {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding-block: 2rem;
 }
 
 .footer-logo {
@@ -431,73 +552,6 @@ textarea {
     text-decoration-color: currentColor;
 }
 
-
-/* Tablet and phone layouts */
-
-@media (max-width: 720px) {
-    .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-
-    .feature,
-    .development,
-    .gateway {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
-        padding-block: 2.5rem;
-    }
-
-    .gateway::before {
-        display: none;
-    }
-
-    .gateway > div + div {
-        padding-top: 2rem;
-        border-top: 1px solid var(--line);
-    }
-
-    .footer-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 420px) {
-    .footer-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-.site-footer .footer-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 2rem;
-    padding-block: 2rem;
-}
-
-@media (max-width: 720px) {
-    .site-footer .footer-layout {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 480px) {
-    .site-footer .footer-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
 .footer-copy {
     max-width: 29ch;
     margin: 0;
@@ -534,14 +588,181 @@ textarea {
 .footer-profiles li:first-child {
     padding-top: 0;
 }
-.site-header .account-status {
-    font-size: 0.94rem;
+
+
+/* Development work: introduction and featured capstone */
+
+.portfolio-page {
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.portfolio-intro,
+.portfolio-feature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.portfolio-intro h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.portfolio-intro p,
+.portfolio-feature p:not(.eyebrow) {
+    max-width: 56ch;
     color: var(--muted);
 }
 
-.site-header .account-status {
-    font-size: 0.94rem;
+.portfolio-intro .portfolio-lead {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--ink);
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.4;
+}
+
+.portfolio-intro-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+
+.portfolio-feature figure {
+    margin: 0;
+    border: 1px solid var(--line);
+}
+
+.portfolio-feature figure a,
+.portfolio-feature img {
+    display: block;
+}
+
+.portfolio-feature img {
+    width: 100%;
+    height: auto;
+}
+
+.portfolio-link {
+    color: var(--rust);
+    font-weight: 700;
+}
+
+
+/* Coursework projects: one borderless row per project */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: 2rem;
+}
+
+.portfolio-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: 0;
+    border: 0;
+}
+
+.portfolio-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.portfolio-card h3 {
+    margin: 0;
+    font: 400 clamp(1.5rem, 2.3vw, 2rem) / 1.15 var(--serif);
+}
+
+.portfolio-card-body p {
+    max-width: 60ch;
+    margin: 0.6rem 0 0.85rem;
     color: var(--muted);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    line-height: 1.55;
+}
+
+
+/* Tablet and phone layouts */
+
+@media (max-width: 720px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .feature,
+    .development,
+    .gateway {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding-block: 2.5rem;
+    }
+
+    .gateway::before {
+        display: none;
+    }
+
+    .gateway > div + div {
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .footer-layout,
+    .site-footer .footer-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-layout {
+        gap: 1.5rem;
+    }
+
+    .site-footer .footer-layout {
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .portfolio-intro,
+    .portfolio-feature,
+    .portfolio-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-grid {
+        grid-auto-rows: auto;
+        gap: 2.25rem;
+    }
+
+    .portfolio-card {
+        gap: 1rem;
+    }
+
+    .portfolio-cover {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer .footer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .footer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

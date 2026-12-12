@@ -1,33 +1,99 @@
 {% extends "portal/base.html" %}
+{% load static %}
 
-{% block title %}Development Work | EDI &amp; Development{% endblock %}
+{% block title %}Development work | Code Interchange{% endblock %}
 
 {% block content %}
-<section class="workbench">
-    <p class="eyebrow">Software development</p>
-    <h1>Selected work</h1>
-    <p class="intro">
-        My background is in EDI. I started building web applications to give
-        people a clearer way to work through problems I see during partner setup.
-    </p>
+<div class="wrap portfolio-page">
+    <header class="portfolio-intro">
+        <div>
+            <h1>Development work</h1>
 
-    <section class="results">
-        <h2>EDI Partner Onboarding Portal</h2>
-        <p>
-            I built a Django workbench that reads a sample purchase order and
-            explains which checks passed or failed. Try it with a mismatched
-            control number, correct the order, and compare the results.
-        </p>
-        <a href="{% url 'workbench' %}">Try the workbench &rarr;</a>
+            <p class="portfolio-lead">
+                I build websites and small web applications for businesses.
+                I can help your customers explore your services, browse a
+                product catalog, or register online.
+            </p>
+
+            <p>
+                I bring ten years of business systems experience to development.
+                If your team spends time checking orders or chasing corrections,
+                I can build a tool that flags the issue and shows who owns the
+                next step. That's the problem I built the EDI Partner Portal
+                to solve.
+            </p>
+        </div>
+
+        <div>
+            <img class="portfolio-intro-photo"
+                src="{% static 'portal/images/developer-workspace.jpg' %}"
+                alt="A developer writing code on a laptop.">
+
+            <small>
+                Photo by
+                <a href="https://unsplash.com/photos/person-coding-on-laptop-workspace-UcYBL5V0xWQ">
+                    Nubelson Fernandes on Unsplash
+                </a>
+            </small>
+        </div>
+    </header>
+
+    <section class="portfolio-feature" aria-labelledby="portal-title">
+        <div>
+            <p class="eyebrow">Capstone project · Python and Django</p>
+            <h2 id="portal-title">EDI Partner Portal</h2>
+
+            <p>
+                When a trading partner's purchase order fails a check, both
+                teams need to know what went wrong and who will fix it.
+                I built a portal that explains the failure, lets a consultant
+                assign the correction, and saves each retest alongside the
+                original order.
+            </p>
+
+            <a class="portfolio-link" href="{% url 'workbench' %}">
+                Try the 850 workbench <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <figure>
+            <a href="{% static 'portal/images/edi-test-history.png' %}">
+                <img src="{% static 'portal/images/edi-test-history.png' %}"
+                    alt="Open the full-size test history showing a failed order and its assigned correction.">
+            </a>
+        </figure>
     </section>
 
-    <section class="results">
-        <h2>Django portfolio</h2>
-        <p>
-            My portfolio from the full-stack development program brings together
-            my projects, experience, and contact pages.
-        </p>
-        <a href="https://github.com/Edwin182/Portfolio">View the portfolio source &nearr;</a>
+    <section aria-labelledby="coursework-title">
+        <h2 id="coursework-title">Coursework projects</h2>
+
+        <div class="portfolio-grid">
+            {% for project in projects %}
+                <article class="portfolio-card">
+                    {% if project.image %}
+                        <img class="portfolio-cover"
+                            src="{{ project.image.url }}"
+                            alt=""
+                            loading="lazy">
+                    {% endif %}
+
+                    <div class="portfolio-card-body">
+                        <h3>{{ project.name }}</h3>
+                        <p>{{ project.description }}</p>
+
+                        {% if project.repository %}
+                            <a class="portfolio-link"
+                                href="{{ project.repository }}"
+                                aria-label="View {{ project.name }} on GitHub">
+                                View code on GitHub <span aria-hidden="true">→</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <p>No coursework projects are available yet.</p>
+            {% endfor %}
+        </div>
     </section>
-</section>
+</div>
 {% endblock %}

@@ -1,0 +1,206 @@
+[
+{
+  "model": "projects.skill",
+  "pk": 1,
+  "fields": {
+    "name": "HTML"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 2,
+  "fields": {
+    "name": "CSS"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 3,
+  "fields": {
+    "name": "Django"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 4,
+  "fields": {
+    "name": "React"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 5,
+  "fields": {
+    "name": "GitHub"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 6,
+  "fields": {
+    "name": "Python"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 7,
+  "fields": {
+    "name": "Scrum"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 8,
+  "fields": {
+    "name": "JS"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 9,
+  "fields": {
+    "name": "EDI"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 10,
+  "fields": {
+    "name": "JavaScript"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 11,
+  "fields": {
+    "name": "Bootstrap"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 12,
+  "fields": {
+    "name": "jQuery"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 13,
+  "fields": {
+    "name": "jQuery"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 14,
+  "fields": {
+    "name": "Bootstrap"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 15,
+  "fields": {
+    "name": "ORM"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 16,
+  "fields": {
+    "name": "Flask"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 17,
+  "fields": {
+    "name": "JSON"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 18,
+  "fields": {
+    "name": "HTTP"
+  }
+},
+{
+  "model": "projects.skill",
+  "pk": 19,
+  "fields": {
+    "name": "Zustand"
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 1,
+  "fields": {
+    "name": "Edwin’s Market — React Online Store",
+    "description": "Built an interactive online store with a product catalog, category filtering, quantity controls, and shopping cart functionality. Used reusable React components and shared state to manage cart items and calculate totals, with responsive styling for different screen sizes.",
+    "year": 2026,
+    "image": "works/Edwins_Market__Fresh_online_commerce-3.png",
+    "repository": "https://github.com/Edwin182/109-Online-Store",
+    "skills": [
+      2,
+      4,
+      8,
+      14,
+      19
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 2,
+  "fields": {
+    "name": "Happy Paws Pet Salon",
+    "description": "Created a responsive pet salon website with Home, Registration, and Services pages. Built an interactive pet registration form that displays submitted pets in a table, added service form validation with jQuery, and styled the site with Bootstrap and custom CSS. The project also includes service pricing, business information, and a homepage dark-mode toggle.",
+    "year": 2026,
+    "image": "works/Happy_Paws_pet_salon-1.png",
+    "repository": "https://github.com/Edwin182/pet-salon-ch69",
+    "skills": [
+      1,
+      2,
+      8,
+      11,
+      12
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 3,
+  "fields": {
+    "name": "Django Blog Application",
+    "description": "Developed a blog application using Python and Django with user authentication, blog post creation, editing, deletion, and comments. Used Django models and database relationships to organize content, and reusable templates with custom CSS to create a consistent appearance across pages.",
+    "year": 2026,
+    "image": "works/Django_Blog_editorial_cover-2.png",
+    "repository": "https://github.com/Edwin182/112-django",
+    "skills": [
+      1,
+      2,
+      3,
+      6,
+      15
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 4,
+  "fields": {
+    "name": "Flask Web API",
+    "description": "Created a backend web API using Python and Flask as part of my full-stack development coursework. Practiced handling HTTP requests, working with JSON data, and testing API responses to understand how applications communicate with backend services.",
+    "year": 2026,
+    "image": "works/Flask_Web_API_Backend-4.png",
+    "repository": "https://github.com/Edwin182/web-api-110",
+    "skills": [
+      6,
+      16,
+      17,
+      18
+    ]
+  }
+}
+]

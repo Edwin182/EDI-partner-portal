@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}
+{% block title %}Assign correction | Code Interchange{% endblock %}
+
+{% block content %}
+<section class="wrap workbench">
+    <a class="back-link"href="{% url 'milestone_workbench' attempt.milestone.project_id attempt.milestone_id %}">
+        ← Back to workbench
+    </a>
+
+    <p class="eyebrow">{{ attempt.milestone }}</p>
+    <h1>Assign correction</h1>
+
+    <section class="results">
+        <h2>What failed</h2>
+        <ul>
+            {% for finding in attempt.findings %}
+                {% if finding|slice:":5" == "FAIL:" %}
+                    <li><strong class="finding-fail">FAIL:</strong>{{ finding|slice:"5:" }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+
+    <form method="post" class="order-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button">Save assignment</button>
+    </form>
+</section>
+{% endblock %}

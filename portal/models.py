@@ -42,6 +42,8 @@ class TestAttempt(models.Model):
     findings = models.JSONField(default=list)
     passed = models.BooleanField()
     submitted_at = models.DateTimeField(auto_now_add=True)
+    assigned_to = models.ForeignKey("ProjectMembership", on_delete=models.SET_NULL, null=True, blank=True, related_name="assigned_attempts",)
+    correction_note = models.TextField(blank=True, default="")
 
     def __str__(self):
         result = "Passed" if self.passed else "Failed"
@@ -59,6 +61,15 @@ class ProjectMembership(models.Model):
         related_name="project_memberships",
     )
 
+    role = models.CharField(
+        max_length=10,
+        choices=[
+            ("customer", "Customer"),
+            ("consultant", "Consultant"),
+        ],
+        default="customer",
+    )
+    
     class Meta:
         constraints = [
             models.UniqueConstraint(
