@@ -74,7 +74,7 @@
                 <article class="portfolio-card">
                     {% if project.image %}
                         <img class="portfolio-cover"
-                            src="{{ project.image.url }}"
+                            src="{% static 'portal/covers/'|add:project.image.name %}"
                             alt=""
                             loading="lazy">
                     {% endif %}
