@@ -1,65 +1,113 @@
 {% extends "portal/base.html" %}
+{% load static %}
 
-{% block title %}EDI Solutions | EDI &amp; Development{% endblock %}
+{% block title %}EDI solutions | Code Interchange{% endblock %}
 
 {% block content %}
-<section class="feature" aria-labelledby="feature-title">
-    <div class="feature-copy">
-        <p class="eyebrow">Trading partner onboarding</p>
-        <h1 id="feature-title">One order.<br>Two control numbers.</h1>
+<div class="wrap portfolio-page">
+    <header class="portfolio-intro">
+        <div>
+            <h1>EDI solutions</h1>
 
-        <p class="intro">
-            A supplier sends a test purchase order. It opens with
-            <strong>0001</strong> and closes with <strong>0002</strong>.
-            Before the first live order goes through, someone has to catch
-            that difference.
-        </p>
+            <p class="portfolio-lead">
+                I help businesses connect with trading partners and resolve
+                the EDI issues that hold up orders, shipments, and payments.
+            </p>
 
-        <a class="button" href="{% url 'workbench' %}">
-            Open the 850 workbench <span aria-hidden="true">&rarr;</span>
-        </a>
-    </div>
+            <p>
+                Whether a new customer has sent you their first implementation
+                guide or an existing partner has started rejecting invoices,
+                I can help you identify what needs to change, test the fix,
+                and get the exchange working.
+            </p>
 
-    <figure class="order-sheet">
-        <figcaption>
-            <span class="eyebrow">Sample purchase order</span>
-            <strong>PO-1001</strong>
-        </figcaption>
-
-        <div class="excerpt-row">
-            <span>Opening segment</span>
-            <code>ST*850*<mark>0001</mark>~</code>
-        </div>
-        <div class="excerpt-row">
-            <span>Closing segment</span>
-            <code>SE*5*<mark>0002</mark>~</code>
+            <a class="button" href="https://www.linkedin.com/in/edgtan/">
+                Discuss your EDI project
+            </a>
         </div>
 
-        <p class="sheet-note">
-            These numbers should match. Try correcting the closing number
-            in the workbench, then run the checks again.
-        </p>
-    </figure>
-</section>
+        <img class="portfolio-intro-photo"
+            src="{% static 'portal/images/edi-warehouse.jpg' %}"
+            alt="">
+    </header>
 
-<section id="development" class="development" aria-labelledby="development-title">
-    <div>
-        <p class="eyebrow">Development work</p>
-        <h2 id="development-title">Building the partner portal</h2>
-    </div>
-    <div class="development-copy">
-        <p>
-            I built the workbench around a question that comes up during
-            trading partner setup: when a test order fails, can the person
-            fixing it tell what to change?
-        </p>
-        <p>
-            A Python validator reads the order and explains each check in
-            plain English. Eight automated tests cover examples including
-            a missing PO number, a cut-off order line, and a corrected order.
-            In Django, a project can keep the failed attempt alongside its
-            passing retest so both results are available for review.
-        </p>
-    </div>
-</section>
+    <section class="edi-services" aria-labelledby="services-title">
+        <h2 id="services-title">How I can help</h2>
+
+        <article class="edi-service-row">
+            <figure>
+                <img src="{% static 'portal/images/edi-onboarding-meeting.jpg' %}"
+                    alt="Two people reviewing documents and taking notes together."
+                    loading="lazy">
+                <figcaption>
+                    Photo by <a href="https://www.pexels.com/photo/two-people-sitting-at-desk-with-documents-7731352/">Mikhail Nilov</a>
+                </figcaption>
+            </figure>
+
+            <div>
+                <h3>My new customer requires EDI. Where do I start?</h3>
+                <p>
+                    Bring me their requirements guide. I'll compare it with how
+                    you take orders today, identify what's missing, and help you
+                    set up the AS2 or SFTP connection. Then we'll build the maps
+                    and test your first order together.
+                </p>
+            </div>
+        </article>
+
+        <article class="edi-service-row">
+            <figure>
+                <img src="{% static 'portal/images/edi-small-business-order.jpg' %}"
+                    alt="A business owner packing an order beside her laptop."
+                    loading="lazy">
+                <figcaption>
+                    Photo by <a href="https://www.pexels.com/photo/woman-using-brown-box-for-packaging-7289719/">Kampus Production</a>
+                </figcaption>
+            </figure>
+
+            <div>
+                <h3>We shipped the order. Why was our invoice rejected?</h3>
+                <p>
+                    I'll trace the order from purchase order to invoice, checking
+                    where the item, quantity, or line number changed. If the EDI
+                    map needs a correction, I'll update it and test the file
+                    with your customer.
+                </p>
+            </div>
+        </article>
+
+        <details class="edi-transactions">
+            <summary>EDI transactions I can help you test</summary>
+            <p>
+                Planning schedules (830), inventory updates (846), purchase
+                orders (850), order acknowledgments (855), ship notices (856),
+                invoices (810), and functional acknowledgments (997).
+            </p>
+        </details>
+    </section>
+
+    <section class="portfolio-feature" aria-labelledby="demo-title">
+        <div>
+            <p class="eyebrow">Interactive demo</p>
+            <h2 id="demo-title">Try the 850 workbench</h2>
+
+            <p>
+                A purchase order opens with one control number and closes
+                with another. Can you spot the mismatch? Load the sample to
+                see how the workbench explains the error, then correct the
+                order and run the checks again.
+            </p>
+
+            <a class="portfolio-link" href="{% url 'workbench' %}">
+                Open the 850 workbench <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <figure>
+            <img src="{% static 'portal/images/edi-test-history.png' %}"
+                alt="Portal test history showing a failed purchase order and its assigned correction."
+                loading="lazy">
+        </figure>
+    </section>
+</div>
 {% endblock %}
